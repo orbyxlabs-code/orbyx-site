@@ -121,5 +121,35 @@
     Orbyx Labs · <a href="/cash/privacidade.html">Política de privacidade</a> · <a href="/cash/termos.html">Termos de uso</a>
   </footer>
 </main>
+<script>
+/* Contador anônimo da página: conta visitas e toques em "Baixar".
+   Sem cookie e sem guardar nada no aparelho: o código da visita é
+   aleatório e vale só para esta abertura da página. */
+(function () {
+  var URL_SB = 'https://ozerddbbimbszgekdkpe.supabase.co/rest/v1/cash_lp';
+  var CHAVE = 'sb_publishable_CTIM2JO4_vneFG-b--_dLg_EHAcfOek';
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+  var visita = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()).slice(2);
+  var q = new URLSearchParams(location.search);
+  var props = {};
+  ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+    if (q.get(k)) props[k.replace('utm_', '')] = q.get(k).slice(0, 60);
+  });
+  if (q.get('fbclid')) props.fb = 1;
+  function evento(nome, extra) {
+    try {
+      fetch(URL_SB, {
+        method: 'POST', keepalive: true,
+        headers: { apikey: CHAVE, Authorization: 'Bearer ' + CHAVE, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ visita: visita, nome: nome, props: Object.assign({}, props, extra || {}) })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  document.querySelectorAll('a.baixar').forEach(function (a, i) {
+    a.addEventListener('click', function () { evento('baixar', { botao: i === 0 ? 'topo' : 'fim' }); });
+  });
+  evento('visita');
+})();
+</script>
 </body>
 </html>
