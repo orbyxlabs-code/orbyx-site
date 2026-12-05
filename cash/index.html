@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cash no Bolso — saiba quanto sobra no fim do mês</title>
+<meta name="description" content="App grátis para organizar gastos, contas, cartão e dívidas. Sem login e sem anúncios. Baixe na Google Play.">
+<meta name="theme-color" content="#14592f">
+<meta property="og:title" content="Cash no Bolso: do vermelho ao sonho">
+<meta property="og:description" content="Gastos, contas, cartão e dívidas num só lugar. Grátis, sem login e sem anúncios.">
+<meta property="og:image" content="https://www.orbyxapp.com/cash/img/icone.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icone.png">
+<style>
+  :root {
+    --fundo: #f3eee4;
+    --cartao: #fbf8f1;
+    --verde: #14592f;
+    --verde-botao: #1f7a45;
+    --verde-claro: #dfe9df;
+    --texto: #2b2a26;
+    --texto-2: #55524a;
+    --vermelho: #b8452f;
+    --ouro: #e8c25a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--fundo);
+    color: var(--texto);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+  }
+  main { max-width: 480px; margin: 0 auto; padding: 24px 16px 40px; overflow-x: clip; }
+
+  .marca { display: flex; align-items: center; gap: 12px; }
+  .marca img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+  .marca b { display: block; font-size: 22px; font-weight: 800; color: var(--verde); line-height: 1.1; }
+  .marca span { font-size: 14px; color: var(--texto-2); }
+
+  h1 { font-size: 30px; line-height: 1.15; font-weight: 800; margin: 28px 0 10px; letter-spacing: -.3px; }
+  h1 em { font-style: normal; color: var(--vermelho); }
+  .sub { font-size: 17px; color: var(--texto-2); }
+
+  .baixar {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin: 24px 0 8px; min-height: 58px; padding: 0 20px;
+    background: var(--verde-botao); color: #fff; text-decoration: none;
+    border-radius: 16px; font-size: 18px; font-weight: 800;
+    box-shadow: 0 6px 16px rgba(31,122,69,.3);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .12s ease;
+  }
+  .baixar:active { transform: scale(.97); }
+  .baixar svg { width: 24px; height: 24px; flex: none; }
+  .selos { text-align: center; font-size: 14px; color: var(--texto-2); }
+
+  .lista { list-style: none; margin: 32px 0 0; display: grid; gap: 12px; }
+  .lista li {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--cartao); border: 1px solid rgba(0,0,0,.06);
+    border-radius: 16px; padding: 14px 16px; font-size: 15px;
+  }
+  .lista .ic {
+    flex: none; width: 36px; height: 36px; border-radius: 10px;
+    background: var(--verde-claro); color: var(--verde);
+    display: grid; place-items: center; font-size: 18px;
+  }
+  .lista b { display: block; font-size: 16px; }
+
+  .tela { position: relative; margin: 32px auto 0; width: 78%; max-width: 300px; }
+  .tela img.print {
+    width: 100%; height: auto; display: block; border-radius: 28px;
+    border: 8px solid #222; box-shadow: 0 16px 40px rgba(0,0,0,.18);
+  }
+  .tela img.cash { position: absolute; width: 42%; height: auto; right: -12%; bottom: -6%; }
+
+  .fim { text-align: center; margin-top: 40px; }
+  .fim p { font-size: 18px; font-weight: 700; }
+  footer { text-align: center; font-size: 13px; color: var(--texto-2); margin-top: 32px; }
+  footer a { color: var(--verde); font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <div class="marca">
+    <img src="img/icone.png" alt="" width="56" height="56">
+    <div><b>Cash no Bolso</b><span>Finanças pessoais</span></div>
+  </div>
+
+  <h1>Devendo no cartão? <em>Calma, tem saída.</em></h1>
+  <p class="sub">O Cashinho mostra para onde vai o seu dinheiro, qual dívida pagar primeiro e quanto sobra no fim do mês.</p>
+
+  <a class="baixar" href="https://play.google.com/store/apps/details?id=com.orbyxlabs.cashnobolso&amp;referrer=utm_source%3Dfacebook%26utm_medium%3Dpaginacash" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7L3.6 2.3zm10.6 9.3 2.7 2.8-11.6 6.7 8.9-9.5zm0-.6L5.3 1.5l11.6 6.7-2.7 2.8zm3.8-2.2 3 1.7c.9.5.9 1.4 0 1.9l-3 1.7-3-3 3-2.3z"/></svg>
+    Baixar grátis na Google Play
+  </a>
+  <p class="selos">Grátis · sem login · sem anúncios</p>
+
+  <ul class="lista">
+    <li><span class="ic">💳</span><div><b>Lê a fatura do cartão</b>Importe o extrato e veja para onde foi o dinheiro.</div></li>
+    <li><span class="ic">📉</span><div><b>Qual dívida pagar primeiro</b>Para você gastar menos com juros e sair do vermelho mais rápido.</div></li>
+    <li><span class="ic">✈️</span><div><b>Planeja o seu sonho</b>Quanto custa de verdade e em quanto tempo você chega lá.</div></li>
+    <li><span class="ic">🔒</span><div><b>Seus dados ficam no celular</b>Não pede e-mail, não cria conta e não acessa o seu banco.</div></li>
+  </ul>
+
+  <div class="tela">
+    <img class="print" src="img/tela-dividas.webp" alt="Tela de dívidas do Cash no Bolso" width="540" height="1080" loading="lazy">
+    <img class="cash" src="img/cashinho.webp" alt="" width="452" height="480" loading="lazy">
+  </div>
+
+  <div class="fim">
+    <p>Do vermelho ao sonho. 💚</p>
+    <a class="baixar" href="https://play.google.com/store/apps/details?id=com.orbyxlabs.cashnobolso&amp;referrer=utm_source%3Dfacebook%26utm_medium%3Dpaginacash" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7L3.6 2.3zm10.6 9.3 2.7 2.8-11.6 6.7 8.9-9.5zm0-.6L5.3 1.5l11.6 6.7-2.7 2.8zm3.8-2.2 3 1.7c.9.5.9 1.4 0 1.9l-3 1.7-3-3 3-2.3z"/></svg>
+      Baixar grátis
+    </a>
+  </div>
+
+  <footer>
+    Orbyx Labs · <a href="privacidade.html">Política de privacidade</a> · <a href="termos.html">Termos de uso</a>
+  </footer>
+</main>
+</body>
+</html>
