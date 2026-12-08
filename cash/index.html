@@ -3,14 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cash no Bolso — saiba quanto sobra no fim do mês</title>
-<meta name="description" content="App grátis para organizar gastos, contas, cartão e dívidas. Sem login e sem anúncios. Baixe na Google Play.">
+<title>Cash no Bolso — descubra qual dívida pagar primeiro</title>
+<meta name="description" content="App grátis para Android: mostra qual dívida pagar primeiro e quanto sobra no fim do mês. Não pede conta nem senha do banco. Baixe na Google Play.">
 <meta name="theme-color" content="#14592f">
-<meta property="og:title" content="Cash no Bolso: do vermelho ao sonho">
-<meta property="og:description" content="Gastos, contas, cartão e dívidas num só lugar. Grátis, sem login e sem anúncios.">
-<meta property="og:image" content="https://www.orbyxapp.com/cash/img/icone.png">
+<meta property="og:title" content="Devendo no cartão? Calma, tem saída.">
+<meta property="og:description" content="O Cashinho mostra qual dívida pagar primeiro. Grátis, para Android, sem senha do banco.">
+<meta property="og:image" content="https://www.orbyxapp.com/cash/img/cartao-divida.webp">
 <meta property="og:type" content="website">
 <link rel="icon" href="/cash/img/icone.png">
+<link rel="preload" as="image" href="/cash/img/cartao-divida.webp">
 <style>
   :root {
     --fundo: #f3eee4;
@@ -21,7 +22,6 @@
     --texto: #2b2a26;
     --texto-2: #55524a;
     --vermelho: #b8452f;
-    --ouro: #e8c25a;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; }
@@ -31,52 +31,60 @@
     font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     min-height: 100vh;
   }
-  main { max-width: 480px; margin: 0 auto; padding: 24px 16px 40px; overflow-x: clip; }
+  main { max-width: 480px; margin: 0 auto; padding: 16px 16px 40px; overflow-x: clip; }
 
-  .marca { display: flex; align-items: center; gap: 12px; }
-  .marca img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
-  .marca b { display: block; font-size: 22px; font-weight: 800; color: var(--verde); line-height: 1.1; }
-  .marca span { font-size: 14px; color: var(--texto-2); }
+  .marca { display: flex; align-items: center; gap: 10px; }
+  .marca img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 3px 8px rgba(0,0,0,.12); }
+  .marca b { font-size: 18px; font-weight: 800; color: var(--verde); }
+  .marca .selo { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--verde); background: var(--verde-claro); padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
 
-  h1 { font-size: 30px; line-height: 1.15; font-weight: 800; margin: 28px 0 10px; letter-spacing: -.3px; }
-  h1 em { font-style: normal; color: var(--vermelho); }
-  .sub { font-size: 17px; color: var(--texto-2); }
+  h1 { font-size: 29px; line-height: 1.12; font-weight: 800; margin: 18px 0 8px; letter-spacing: -.3px; }
+  h1 .dor { color: var(--vermelho); }
+  h1 .saida { color: var(--verde); display: block; }
+  .sub { font-size: 16.5px; color: var(--texto-2); }
 
   .baixar {
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    margin: 24px 0 8px; min-height: 58px; padding: 0 20px;
-    background: var(--verde-botao); color: #fff; text-decoration: none;
-    border-radius: 16px; font-size: 18px; font-weight: 800;
-    box-shadow: 0 6px 16px rgba(31,122,69,.3);
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    margin: 18px 0 0; min-height: 62px; padding: 0 18px;
+    background: #1a1a1a; color: #fff; text-decoration: none;
+    border-radius: 14px; font-size: 18px; font-weight: 800; line-height: 1.15;
+    box-shadow: 0 6px 16px rgba(0,0,0,.22);
     -webkit-tap-highlight-color: transparent;
     transition: transform .12s ease;
   }
   .baixar:active { transform: scale(.97); }
-  .baixar svg { width: 24px; height: 24px; flex: none; }
-  .selos { text-align: center; font-size: 14px; color: var(--texto-2); }
+  .baixar svg { width: 30px; height: 30px; flex: none; }
+  .baixar small { display: block; font-size: 12px; font-weight: 600; opacity: .85; letter-spacing: .2px; }
 
-  .lista { list-style: none; margin: 32px 0 0; display: grid; gap: 12px; }
+  .garantias { list-style: none; margin: 14px 0 0; display: grid; gap: 6px; }
+  .garantias li { display: flex; align-items: center; gap: 8px; font-size: 15.5px; font-weight: 600; color: var(--texto); }
+  .garantias li::before {
+    content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--verde-botao) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;
+  }
+
+  .print { margin: 22px -4px 0; }
+  .print img { width: 100%; height: auto; display: block; border-radius: 22px; box-shadow: 0 14px 34px rgba(20,89,47,.16); }
+  .print p { text-align: center; font-size: 13px; color: var(--texto-2); margin-top: 8px; }
+
+  h2 { font-size: 22px; line-height: 1.2; font-weight: 800; margin: 36px 0 14px; }
+  .lista { list-style: none; display: grid; gap: 12px; }
   .lista li {
     display: flex; gap: 12px; align-items: flex-start;
     background: var(--cartao); border: 1px solid rgba(0,0,0,.06);
-    border-radius: 16px; padding: 14px 16px; font-size: 15px;
+    border-radius: 16px; padding: 14px 16px; font-size: 15px; color: var(--texto-2);
   }
   .lista .ic {
-    flex: none; width: 36px; height: 36px; border-radius: 10px;
+    flex: none; width: 38px; height: 38px; border-radius: 10px;
     background: var(--verde-claro); color: var(--verde);
-    display: grid; place-items: center; font-size: 18px;
+    display: grid; place-items: center;
   }
-  .lista b { display: block; font-size: 16px; }
+  .lista .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .lista b { display: block; font-size: 16px; color: var(--texto); }
 
-  .tela { position: relative; margin: 32px auto 0; width: 78%; max-width: 300px; }
-  .tela img.print {
-    width: 100%; height: auto; display: block; border-radius: 28px;
-    border: 8px solid #222; box-shadow: 0 16px 40px rgba(0,0,0,.18);
-  }
-  .tela img.cash { position: absolute; width: 42%; height: auto; right: -12%; bottom: -6%; }
-
-  .fim { text-align: center; margin-top: 40px; }
-  .fim p { font-size: 18px; font-weight: 700; }
+  .fim { margin-top: 36px; text-align: center; }
+  .fim p { font-size: 20px; font-weight: 800; line-height: 1.25; }
+  .fim .nota { font-size: 13px; font-weight: 400; color: var(--texto-2); margin-top: 10px; }
   footer { text-align: center; font-size: 13px; color: var(--texto-2); margin-top: 32px; }
   footer a { color: var(--verde); font-weight: 700; }
 </style>
@@ -84,54 +92,63 @@
 <body>
 <main>
   <div class="marca">
-    <img src="/cash/img/icone.png" alt="" width="56" height="56">
-    <div><b>Cash no Bolso</b><span>Finanças pessoais</span></div>
+    <img src="/cash/img/icone.png" alt="" width="40" height="40">
+    <b>Cash no Bolso</b>
+    <span class="selo">Grátis · Android</span>
   </div>
 
-  <h1>Devendo no cartão? <em>Calma, tem saída.</em></h1>
-  <p class="sub">O Cashinho mostra para onde vai o seu dinheiro, qual dívida pagar primeiro e quanto sobra no fim do mês.</p>
+  <h1><span class="dor">Devendo no cartão?</span> <span class="saida">Calma, tem saída.</span></h1>
+  <p class="sub">O Cashinho mostra qual dívida pagar primeiro para gastar menos com juros, e quanto sobra no fim do mês.</p>
 
-  <a class="baixar" href="https://play.google.com/store/apps/details?id=com.orbyxlabs.cashnobolso&amp;referrer=utm_source%3Dfacebook%26utm_medium%3Dpaginacash" rel="noopener">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7L3.6 2.3zm10.6 9.3 2.7 2.8-11.6 6.7 8.9-9.5zm0-.6L5.3 1.5l11.6 6.7-2.7 2.8zm3.8-2.2 3 1.7c.9.5.9 1.4 0 1.9l-3 1.7-3-3 3-2.3z"/></svg>
-    Baixar grátis na Google Play
+  <a class="baixar" data-botao="topo" href="https://play.google.com/store/apps/details?id=com.orbyxlabs.cashnobolso&amp;referrer=utm_source%3Dfacebook%26utm_medium%3Dpaginacash" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7z"/><path fill="#ffce00" d="M18 8.8l-3.1-1.8-2 4.9 2 5 3.1-1.8c.9-.5 1.4-1.1 1.4-1.7v-2.9c0-.6-.5-1.2-1.4-1.7z"/><path fill="#ff3a44" d="M14.9 15.9l-2-3.9-9.3 9.7c.4.4 1 .4 1.7 0z"/><path fill="#00f076" d="M14.9 8.1L5.3 2.4c-.7-.4-1.3-.4-1.7-.1l9.3 9.7z"/></svg>
+    <span><small>BAIXAR GRÁTIS NO</small>Google Play</span>
   </a>
-  <p class="selos">Grátis · sem login · sem anúncios</p>
 
-  <ul class="lista">
-    <li><span class="ic">💳</span><div><b>Lê a fatura do cartão</b>Importe o extrato e veja para onde foi o dinheiro.</div></li>
-    <li><span class="ic">📉</span><div><b>Qual dívida pagar primeiro</b>Para você gastar menos com juros e sair do vermelho mais rápido.</div></li>
-    <li><span class="ic">✈️</span><div><b>Planeja o seu sonho</b>Quanto custa de verdade e em quanto tempo você chega lá.</div></li>
-    <li><span class="ic">🔒</span><div><b>Seus dados ficam no celular</b>Não pede e-mail, não cria conta e não acessa o seu banco.</div></li>
+  <ul class="garantias">
+    <li>Não pede conta nem senha do banco</li>
+    <li>Seus dados ficam só no seu celular</li>
+    <li>100% grátis e sem anúncios</li>
   </ul>
 
-  <div class="tela">
-    <img class="print" src="/cash/img/tela-dividas.webp" alt="Tela de dívidas do Cash no Bolso" width="540" height="1080" loading="lazy">
-    <img class="cash" src="/cash/img/cashinho.webp" alt="" width="452" height="480" loading="lazy">
+  <div class="print">
+    <img src="/cash/img/cartao-divida.webp" alt="Tela do app: você deve hoje R$ 12.200, e o Cashinho avisa que a dívida mais cara é o cartão de crédito, 14% ao mês, comece por ela" width="720" height="684" fetchpriority="high">
+    <p>Tela do app com valores de exemplo.</p>
   </div>
 
+  <h2>Como o Cashinho te ajuda</h2>
+  <ul class="lista">
+    <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M16 7.5c0-1.7-1.8-3-4-3s-4 1.3-4 3 1.8 2.6 4 3 4 1.3 4 3-1.8 3-4 3-4-1.3-4-3"/></svg></span><div><b>Qual dívida pagar primeiro</b>Ele compara os juros de cada dívida e mostra por onde começar para sair do vermelho mais rápido.</div></li>
+    <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15.5h3"/></svg></span><div><b>Quanto da parcela é só juros</b>Veja quanto do que você paga todo mês abate a dívida e quanto vai embora em juros.</div></li>
+    <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><div><b>Quanto sobra no fim do mês</b>Anote gastos e contas e saiba quanto dá para usar para quitar as dívidas.</div></li>
+  </ul>
+
   <div class="fim">
-    <p>Do vermelho ao sonho. 💚</p>
-    <a class="baixar" href="https://play.google.com/store/apps/details?id=com.orbyxlabs.cashnobolso&amp;referrer=utm_source%3Dfacebook%26utm_medium%3Dpaginacash" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7L3.6 2.3zm10.6 9.3 2.7 2.8-11.6 6.7 8.9-9.5zm0-.6L5.3 1.5l11.6 6.7-2.7 2.8zm3.8-2.2 3 1.7c.9.5.9 1.4 0 1.9l-3 1.7-3-3 3-2.3z"/></svg>
-      Baixar grátis
+    <p>Descubra hoje qual dívida pagar primeiro.</p>
+    <a class="baixar" data-botao="fim" href="https://play.google.com/store/apps/details?id=com.orbyxlabs.cashnobolso&amp;referrer=utm_source%3Dfacebook%26utm_medium%3Dpaginacash" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7z"/><path fill="#ffce00" d="M18 8.8l-3.1-1.8-2 4.9 2 5 3.1-1.8c.9-.5 1.4-1.1 1.4-1.7v-2.9c0-.6-.5-1.2-1.4-1.7z"/><path fill="#ff3a44" d="M14.9 15.9l-2-3.9-9.3 9.7c.4.4 1 .4 1.7 0z"/><path fill="#00f076" d="M14.9 8.1L5.3 2.4c-.7-.4-1.3-.4-1.7-.1l9.3 9.7z"/></svg>
+      <span><small>BAIXAR GRÁTIS NO</small>Google Play</span>
     </a>
+    <p class="nota">Só para celulares Android. Instalação pela loja oficial do Google.</p>
   </div>
 
   <footer>
-    Orbyx Labs · <a href="/cash/privacidade.html">Política de privacidade</a> · <a href="/cash/termos.html">Termos de uso</a>
+    Feito no Brasil pela Orbyx Labs · <a href="/cash/privacidade.html">Política de privacidade</a> · <a href="/cash/termos.html">Termos de uso</a>
   </footer>
 </main>
 <script>
-/* Contador anônimo da página: conta visitas e toques em "Baixar".
-   Sem cookie e sem guardar nada no aparelho: o código da visita é
-   aleatório e vale só para esta abertura da página. */
+/* Contador anônimo da página: visitas, se rolou até a metade e toques em "Baixar".
+   Sem cookie e sem guardar nada no aparelho: o código da visita é aleatório
+   e vale só para esta abertura da página. Grava só o tipo de celular
+   (android, ios ou outro), nunca o modelo. */
 (function () {
   var URL_SB = 'https://ozerddbbimbszgekdkpe.supabase.co/rest/v1/cash_lp';
   var CHAVE = 'sb_publishable_CTIM2JO4_vneFG-b--_dLg_EHAcfOek';
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
   var visita = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()).slice(2);
   var q = new URLSearchParams(location.search);
-  var props = {};
+  var ua = navigator.userAgent;
+  var props = { so: /Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/i.test(ua) ? 'ios' : 'outro', v: 2 };
   ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
     if (q.get(k)) props[k.replace('utm_', '')] = q.get(k).slice(0, 60);
   });
@@ -145,9 +162,15 @@
       }).catch(function () {});
     } catch (e) {}
   }
-  document.querySelectorAll('a.baixar').forEach(function (a, i) {
-    a.addEventListener('click', function () { evento('baixar', { botao: i === 0 ? 'topo' : 'fim' }); });
+  document.querySelectorAll('a.baixar').forEach(function (a) {
+    a.addEventListener('click', function () { evento('baixar', { botao: a.getAttribute('data-botao') }); });
   });
+  var rolou = false;
+  window.addEventListener('scroll', function () {
+    if (rolou) return;
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (h > 0 && scrollY / h >= 0.5) { rolou = true; evento('rolou'); }
+  }, { passive: true });
   evento('visita');
 })();
 </script>
