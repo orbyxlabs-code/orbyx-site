@@ -181,20 +181,14 @@
   .store::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
   a.card:hover { border-color: color-mix(in srgb, var(--c) 45%, transparent); }
 
-  /* lugar vazio: o próximo, ainda sem nome */
-  .card.ghost { background: transparent; border-style: dashed; border-color: rgba(255,255,255,.09); }
-  .ghost .icon {
-    display: grid; place-items: center; box-shadow: none; position: relative;
-    background: rgba(255,255,255,.035);
-    font-family: var(--display); font-weight: 700; font-size: 24px; color: var(--ink-faint);
+  .grid.duo { grid-template-columns: repeat(2, 1fr); }
+
+  /* jogo em breve, ainda sem ícone: a inicial na cor do cartão */
+  .icon.letter {
+    display: grid; place-items: center; box-shadow: none;
+    background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c);
+    font-family: var(--display); font-weight: 700; font-size: 30px;
   }
-  .ghost .icon::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.1) 50%, transparent 70%);
-    transform: translateX(-100%); animation: shine 4.5s ease-in-out infinite;
-  }
-  @keyframes shine { 0%, 60% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
-  .ghost h3 { color: var(--ink-faint); }
 
   /* ---------- sobre ---------- */
   .about { padding-top: 96px; }
@@ -233,7 +227,7 @@
     .system { --sat: 40px; height: calc(var(--w) * .66); }
     .system .orb { width: 76px; height: 76px; }
     .section + .section { padding-top: 44px; }
-    .grid { grid-template-columns: 1fr; gap: 10px; }
+    .grid, .grid.duo { grid-template-columns: 1fr; gap: 10px; }
     .card {
       min-height: 0; padding: 14px; border-radius: 22px;
       grid-template-columns: auto 1fr auto; grid-template-rows: auto;
@@ -275,8 +269,8 @@
     <a class="sat" href="https://play.google.com/store/apps/details?id=com.orbyxlabs.cashnobolso" target="_blank" rel="noopener" tabindex="-1"><img src="img/cash.webp" alt=""></a>
     <a class="sat" href="https://play.google.com/store/apps/details?id=com.orbyxlabs.lotoradar" target="_blank" rel="noopener" tabindex="-1"><img src="img/lotoradar.webp" alt=""></a>
     <a class="sat" href="https://play.google.com/store/apps/details?id=com.orbyxlabs.focus" target="_blank" rel="noopener" tabindex="-1"><img src="img/focus.webp" alt=""></a>
-    <span class="sat"><img src="img/slap.webp" alt=""></span>
-    <span class="sat"><img src="img/purrfect.webp" alt=""></span>
+    <a class="sat" href="https://play.google.com/store/apps/details?id=com.orbyxlabs.slapattack" target="_blank" rel="noopener" tabindex="-1"><img src="img/slap.webp" alt=""></a>
+    <a class="sat" href="https://play.google.com/store/apps/details?id=com.orbyxlabs.fluffycatbox" target="_blank" rel="noopener" tabindex="-1"><img src="img/fluffy.webp" alt=""></a>
   </div>
   <h1 class="wordmark">orbyx <span>labs</span></h1>
 </header>
@@ -307,24 +301,32 @@
   </section>
 
   <section class="section" aria-labelledby="t-jogos">
-    <div class="label"><h2 id="t-jogos">Games</h2><span>Coming soon</span></div>
-    <div class="grid">
-      <!-- quando o Slap Attack sair na Play: trocar este div por <a class="card" href="https://play.google.com/store/apps/details?id=com.orbyxlabs.slapattack" target="_blank" rel="noopener">, a etiqueta pela seta (.go) e o rodapé do cartão por "Google Play" -->
-      <div class="card" style="--c:#ffa21f">
+    <div class="label"><h2 id="t-jogos">Games</h2></div>
+    <div class="grid duo">
+      <a class="card" style="--c:#ffa21f" href="https://play.google.com/store/apps/details?id=com.orbyxlabs.slapattack" target="_blank" rel="noopener">
         <div class="icon"><img src="img/slap.webp" alt="" width="256" height="256"></div>
-        <span class="tag">Coming soon</span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5l7-7M5 3.5h5.5V9"/></svg></span>
         <div class="txt"><h3>Slap Attack</h3><p>A quick, fun puzzle.</p></div>
-        <span class="store">Coming soon to Google Play</span>
-      </div>
-      <div class="card" style="--c:#f2b97a">
-        <div class="icon"><img src="img/purrfect.webp" alt="" width="256" height="256"></div>
+        <span class="store">Google Play</span>
+      </a>
+      <a class="card" style="--c:#f2b97a" href="https://play.google.com/store/apps/details?id=com.orbyxlabs.fluffycatbox" target="_blank" rel="noopener">
+        <div class="icon"><img src="img/fluffy.webp" alt="" width="256" height="256"></div>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5l7-7M5 3.5h5.5V9"/></svg></span>
+        <div class="txt"><h3>Fluffy Cat Box: Block Puzzle</h3><p>A calm, cozy puzzle.</p></div>
+        <span class="store">Google Play</span>
+      </a>
+      <!-- em breve: ao lançar, trocar por um cartão igual aos de cima (link da Play + ícone em img/) -->
+      <div class="card" style="--c:#7fb2ff">
+        <div class="icon letter" aria-hidden="true">O</div>
         <span class="tag">Coming soon</span>
-        <div class="txt"><h3>Purrfect Fit</h3><p>A calm, cozy puzzle.</p></div>
+        <div class="txt"><h3>Oodtown</h3><p>An investigation puzzle.</p></div>
         <span class="store">Coming soon to Google Play</span>
       </div>
-      <div class="card ghost" aria-hidden="true">
-        <div class="icon">?</div>
-        <div class="txt"><h3>More to come</h3></div>
+      <div class="card" style="--c:#ff6b6b">
+        <div class="icon letter" aria-hidden="true">B</div>
+        <span class="tag">Coming soon</span>
+        <div class="txt"><h3>Blitz Mob</h3></div>
+        <span class="store">Coming soon to Google Play</span>
       </div>
     </div>
   </section>
@@ -353,6 +355,8 @@
       <a href="/cash/termos.html">Cash no Bolso Terms</a>
       <a href="/focus/privacy.html">Orbyx Focus</a>
       <a href="/slap/privacy.html">Slap Attack</a>
+      <a href="/fluffy/privacy.html">Fluffy Cat Box</a>
+      <a href="/fluffy/terms.html">Fluffy Cat Box Terms</a>
     </div>
   </div>
   <div class="foot-bottom">
